@@ -26,18 +26,11 @@ int16_t reqSensDat()
 
 
 
-
   digitalWrite(SS_PIN, LOW);
   int16_t lowByte = SPI.transfer(0xB4);
   digitalWrite(SS_PIN, HIGH);
   return (highByte << 8) | lowByte;
 }
-
-
-
-
-
-
 
 
 void aform (int sensVal)
