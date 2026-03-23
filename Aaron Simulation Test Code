@@ -1,0 +1,110 @@
+#include <Arduino.h>
+#include <SPI.h>
+
+
+const int SS_PIN = 10;
+int a=0;
+int g=0;
+int l=0;
+void setup()
+{
+  Serial.begin(9600);
+  SPI.begin();
+  SPI.beginTransaction(SPISettings(500000, MSBFIRST, SPI_MODE1));
+  pinMode(SS_PIN, OUTPUT);
+  digitalWrite(SS_PIN, HIGH); // Start with slave deselected
+}
+
+
+
+
+int16_t reqSensDat()
+{
+  digitalWrite(SS_PIN, LOW);
+  int16_t highByte = SPI.transfer(0xBA);
+  digitalWrite(SS_PIN, HIGH);
+
+
+
+
+  digitalWrite(SS_PIN, LOW);
+  int16_t lowByte = SPI.transfer(0xB4);
+  digitalWrite(SS_PIN, HIGH);
+  return (highByte << 8) | lowByte;
+}
+
+
+
+
+
+
+
+
+void aform (int sensVal)
+{
+  if(a=0)
+  {
+    Serial.println("aX= "); Serial.println(sensVal);
+    a++;
+  }
+  else if(a=1)
+  {
+    Serial.println("aY= "); Serial.println(sensVal);
+    a++;
+  }
+  else
+  {
+    Serial.println("aZ= "); Serial.println(sensVal);
+    a=0;
+  }
+}
+void gform(int sensVal)
+{
+ if(g=0)
+  {
+    Serial.println("gX= "); Serial.println(sensVal);
+    g++;
+  }
+  else if(g=1)
+  {
+    Serial.println("gY= "); Serial.println(sensVal);
+    g++;
+  }
+  else
+  {
+    Serial.println("gZ= "); Serial.println(sensVal);
+    g=0;
+  }
+}
+
+
+void tform(int sensVal)
+{
+  Serial.println("temp= "); Serial.println(sensVal);
+}
+
+
+
+
+void loop()
+{
+ int16_t high = reqSensDat();
+ Serial.println(high);
+ //Serial.println(low);
+ //delay(50);
+  //if(l<=3)
+  //{
+    //aform(sensVal);
+    //l++;
+  //}
+  //else if (l<=6)
+  //{
+    //gform(sensVal);
+    //l++;
+  //}
+  //else
+  //{
+    //tform(sensVal);
+    //l=0;
+  //}
+}
